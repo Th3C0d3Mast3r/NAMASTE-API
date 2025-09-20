@@ -91,33 +91,37 @@ router.get("/icd-search-chunks/:id", async (req, res) => {
     const results = [];
     for (const chunk of chunks) {
       try {
+        console.log("ENTERS THE TRY-CATCH OF HITTING THE API")
         const response = await axios.get(
-          `https://id.who.int/icd/release/11/2025-01/mms/search?q=${chunk}`,
+          `https://id.who.int/icd/release/11/2025-01/mms/search?q=${encodeURIComponent(chunk)}`,
           {
             headers: {
-              Authorization: `Bearer ${token}`,
+              "Authorization": `BEARER ${token}`,
               "API-Version": "v2",
               "Accept-Language": "en",
-              Accept: "application/json"
+              "Accept": "application/json"
             },
-            httpsAgent
+            // httpsAgent
           }
         );
 
         if (response.data?.destinationEntities?.length > 0) {
-          results.push({
-            chunk,
-            matches: response.data.destinationEntities.map(e => ({
-              code: e.code || e.theCode,
-              title: e.title,
-              synonyms: e.matchingPVs?.map(pv => pv.label) || []
-            }))
-          });
-        }
-      } catch (err) {
-        console.log(`ICD-11 fetch error for chunk '${chunk}':`, err.message);
-      }
+      const matches = response.data.destinationEntities.map(e => ({
+        code: e.code || e.theCode,
+        title: e.title,
+        synonyms: e.matchingPVs?.map(pv => pv.label) || []
+      }));
+
+      results.push({ chunk, matches });
+
+      console.log("Chunk:", chunk);
+      console.log("Matches:", JSON.stringify(matches, null, 2)); // <-- Pretty JSON output
+      console.log("Results so far:", JSON.stringify(results, null, 2));
     }
+  } catch (err) {
+    console.log(`ICD-11 fetch error for chunk '${chunk}':`, err.message);
+  }
+}
 
     res.json({ results });
   } catch (err) {

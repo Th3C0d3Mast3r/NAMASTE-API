@@ -40,25 +40,50 @@
 </ul>
 
 <script>
-async function fetchICD(namasteId){
+async function fetchICD(namasteId) {
   const ul = document.getElementById(`icd-${namasteId}`);
-  ul.innerHTML = "Fetching ICD-11...";
-  try{
+  ul.innerHTML = "<li>Fetching ICD-11...</li>";
+
+  try {
     const res = await fetch(`/mappings/icd-search-chunks/${namasteId}`);
     const data = await res.json();
-    ul.innerHTML = "";
-    if(!data.chunks || data.chunks.length===0){
-      ul.innerHTML="<li>No ICD-11 matches found.</li>";
+
+    ul.innerHTML = ""; // clear
+
+    if (!data.results || data.results.length === 0) {
+      ul.innerHTML = "<li>No ICD-11 matches found.</li>";
       return;
     }
-    data.chunks.forEach(c=>{
-      const li = document.createElement("li");
-      li.textContent = `${c.chunk} → ${c.matches.map(m=>`${m.code} - ${m.title}`).join(", ")}`;
-      ul.appendChild(li);
+
+    // Loop through each chunk
+    data.results.forEach(result => {
+      const chunkLi = document.createElement("li");
+      chunkLi.innerHTML = `<strong>Chunk:</strong> ${result.chunk}`;
+      
+      const matchesUl = document.createElement("ul");
+      matchesUl.className = "ml-5 mt-1";
+
+      result.matches.forEach(match => {
+        const matchLi = document.createElement("li");
+        matchLi.className = "mb-2";
+        matchLi.innerHTML = `
+          <b>Code:</b> ${match.code} <br>
+          <b>Title:</b> ${match.title} <br>
+          <b>Synonyms:</b>
+          <ul class="ml-5">
+            ${match.synonyms.map(s => `<li>${s}</li>`).join("")}
+          </ul>
+        `;
+        matchesUl.appendChild(matchLi);
+      });
+
+      chunkLi.appendChild(matchesUl);
+      ul.appendChild(chunkLi);
     });
-  } catch(err){
-    ul.innerHTML="<li>Error fetching ICD-11 data.</li>";
+
+  } catch (err) {
     console.error(err);
+    ul.innerHTML = "<li>Error fetching ICD-11 data.</li>";
   }
 }
 </script>
