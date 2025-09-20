@@ -1,68 +1,39 @@
-import dotenv from "dotenv";
 import express from "express";
 import multer from "multer";
 import ExcelJS from "exceljs";
 import axios from "axios";
-import qs from "qs";
+import https from "https";
 import NamasteCode from "../models/NamasteCode.js";
 
 const router = express.Router();
-const upload = multer({dest:"uploads/"});
+const upload = multer({ dest: "uploads/" }); // temp storage
 
-// ==== WHO OAuth Token Caching ====
-let cachedToken = null;
-let tokenExpiry = null;
+const httpsAgent = new https.Agent({ rejectUnauthorized: false });
 
-async function getWhoToken() {
-  if(cachedToken && tokenExpiry && Date.now() < tokenExpiry){
-    return cachedToken;
-  }
-
-  const data = qs.stringify({
-    grant_type: "client_credentials",
-    client_id: process.env.WHO_CLIENT_ID,
-    client_secret: process.env.WHO_CLIENT_SECRET
-  });
-
-  try {
-    const resp = await axios.post(
-      "https://icd.who.int/icdapi/oauth/token",
-      data,
-      { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
-    );
-
-    cachedToken = resp.data.access_token;
-    tokenExpiry = Date.now() + (resp.data.expires_in - 60)*1000;
-    return cachedToken;
-  } catch(err){
-    console.error("Error getting WHO token:", err.response?.status, err.response?.data || err.message);
-    throw new Error("Cannot get WHO API token");
-  }
-}
-
-// ==== GET /mappings ====
-router.get("/", async (req,res)=>{
+// 1️⃣ GET /mappings -> show all codes
+router.get("/", async (req, res) => {
   const all = await NamasteCode.find();
-  res.render("mappings",{data:all});
+  res.render("mappings", { data: all });
 });
 
-// ==== POST /mappings/search ====
-router.post("/search", async (req,res)=>{
-  const {namasteCode} = req.body;
-  const result = await NamasteCode.findOne({NAMC_CODE: namasteCode});
-  res.render("mappings",{data: result ? [result] : []});
+// 2️⃣ POST /mappings/search -> search by NAMC_CODE
+router.post("/search", async (req, res) => {
+  const { namasteCode } = req.body;
+  const result = await NamasteCode.findOne({ NAMC_CODE: namasteCode });
+  res.render("mappings", { data: result ? [result] : [] });
 });
 
-// ==== POST /mappings/upload ====
-router.post("/upload", upload.single("file"), async (req,res)=>{
+// 3️⃣ POST /mappings/upload -> upload Excel & refresh DB
+router.post("/upload", upload.single("file"), async (req, res) => {
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(req.file.path);
   const sheet = workbook.worksheets[0];
+
   const system = req.body.system || "Unknown";
   let inserted = [];
 
-  sheet.eachRow({includeEmpty:false}, (row, idx)=>{
-    if(idx === 1) return; // skip header
+  sheet.eachRow({ includeEmpty: false }, (row, idx) => {
+    if (idx === 1) return;
     let doc = {
       system,
       NAMC_ID: row.getCell(2).text,
@@ -87,65 +58,72 @@ router.post("/upload", upload.single("file"), async (req,res)=>{
   res.send("✅ Excel imported and DB refreshed");
 });
 
-// ==== GET /icd-search-chunks/:namasteId ====
-// 5️⃣ GET /mappings/icd-search-chunks/:id -> split & map to ICD-11
-router.get("/icd-search-chunks/:id", async (req,res)=>{
-  const namaste = await NamasteCode.findById(req.params.id);
-  if(!namaste) return res.status(404).json({error:"Namaste code not found"});
+// 4️⃣ GET /icd-search-chunks/:id -> split sentence, fetch ICD-11 matches
+router.get("/icd-search-chunks/:id", async (req, res) => {
+  try {
+    const item = await NamasteCode.findById(req.params.id);
+    if (!item) return res.status(404).json({ error: "NAMASTE code not found" });
 
-  // Split Short_definition into chunks by comma, semicolon, period
-  const chunks = namaste.Short_definition
-                  .split(/[,;.]/)
-                  .map(c=>c.trim())
-                  .filter(c=>c.length>0);
+    const sentence = item.Short_definition;
+    const chunks = sentence.split(/[\s,.-]+/).filter(c => c.length > 2); // basic filtering
 
-  // Function to get WHO token
-  async function getWhoToken(){
-    try{
-      const params = new URLSearchParams();
-      params.append("grant_type","client_credentials");
-      params.append("client_id", process.env.WHO_CLIENT_ID);
-      params.append("client_secret", process.env.WHO_CLIENT_SECRET);
+    // 1️⃣ Get WHO OAuth token
+    const tokenParams = new URLSearchParams();
+    tokenParams.append("grant_type", "client_credentials");
+    tokenParams.append("client_id", process.env.WHO_CLIENT_ID);
+    tokenParams.append("client_secret", process.env.WHO_CLIENT_SECRET);
+    tokenParams.append("scope", "icdapi_access");
 
-      const tokenResp = await axios.post("https://icd.who.int/icdapi/oauth/token", params, {
-        headers: {"Content-Type": "application/x-www-form-urlencoded"}
-      });
-
-      return tokenResp.data.access_token;
-    }catch(err){
-      console.error("Error getting WHO token:", err.response?.data || err.message);
-      return null;
+    let token = "";
+    try {
+      const tokenResp = await axios.post(
+        "https://icdaccessmanagement.who.int/connect/token",
+        tokenParams,
+        { headers: { "Content-Type": "application/x-www-form-urlencoded" }, httpsAgent }
+      );
+      token = tokenResp.data.access_token;
+    } catch (err) {
+      console.error("Error getting WHO token:", err.message);
+      return res.status(500).json({ error: "Cannot get WHO API token" });
     }
-  }
 
-  const token = await getWhoToken();
-  if(!token) return res.status(500).json({error:"Cannot get WHO API token"});
+    // 2️⃣ Search ICD-11 per chunk (q=chunk)
+    const results = [];
+    for (const chunk of chunks) {
+      try {
+        const response = await axios.get(
+          `https://id.who.int/icd/release/11/2025-01/mms/search?q=${chunk}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "API-Version": "v2",
+              "Accept-Language": "en",
+              Accept: "application/json"
+            },
+            httpsAgent
+          }
+        );
 
-  const results = [];
-
-  for(let chunk of chunks){
-    try{
-      const r = await axios.get(`https://id.who.int/icd/release/11/2025-01/mms/search?q=${encodeURIComponent(chunk)}`, {
-        headers: {Authorization: `Bearer ${token}`, Accept:"application/json"}
-      });
-
-      if(r.data?.destinationEntities?.length > 0){
-        results.push({
-          chunk,
-          matches: r.data.destinationEntities.map(e=>({
-            code: e.code,
-            title: e.title,
-            description: e.definition
-          }))
-        });
+        if (response.data?.destinationEntities?.length > 0) {
+          results.push({
+            chunk,
+            matches: response.data.destinationEntities.map(e => ({
+              code: e.code || e.theCode,
+              title: e.title,
+              synonyms: e.matchingPVs?.map(pv => pv.label) || []
+            }))
+          });
+        }
+      } catch (err) {
+        console.log(`ICD-11 fetch error for chunk '${chunk}':`, err.message);
       }
-    }catch(err){
-      console.error("ICD-11 fetch error for chunk:", chunk, err.response?.data || err.message);
     }
+
+    res.json({ results });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Internal Server Error" });
   }
-
-  res.json({namaste: namaste.NAMC_CODE, chunks: results});
 });
-
 
 export default router;
