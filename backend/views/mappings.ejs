@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mappings NAMASTE ↔ ICD-11</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+<div class="text-white w-full px-2 py-5 min-h-screen bg-zinc-800">
+<h1 class="px-2 py-3 font-bold text-3xl">WELCOME TO MAPPING</h1>
+
+<!-- Search NAMASTE Code -->
+<form action="/mappings/search" method="post" class="my-4">
+  <input class="px-3 py-2 outline-none bg-transparent border-2 border-zinc-500 rounded-md"
+         type="text" placeholder="Namaste Code" name="namasteCode" required>
+  <input class="bg-blue-500 px-5 py-2 rounded-md" type="submit" value="Search">
+</form>
+
+<!-- Upload Excel / Refresh DB -->
+<form action="/mappings/upload" method="post" enctype="multipart/form-data" class="my-4">
+  <input type="file" name="file" required>
+  <input type="text" name="system" placeholder="System (Ayurveda/Siddha)" required>
+  <input class="bg-green-500 px-5 py-2 rounded-md" type="submit" value="Refresh DB">
+</form>
+
+<!-- List NAMASTE results -->
+<ul class="mt-5">
+<% if(data && data.length>0){ %>
+  <% data.forEach(item=>{ %>
+    <li>
+      <strong><%= item.NAMC_CODE %> - <%= item.NAMC_TERM %> (<%= item.system %>)</strong> : <%= item.Short_definition %>
+      <button class="bg-yellow-500 px-2 py-1 rounded ml-2" onclick="fetchICD('<%= item._id %>')">Get ICD-11</button>
+      <ul id="icd-<%= item._id %>" class="ml-5 mt-2"></ul>
+    </li>
+  <% }) %>
+<% } else { %>
+  <li>No results found</li>
+<% } %>
+</ul>
+
+<script>
+async function fetchICD(namasteId){
+  const ul = document.getElementById(`icd-${namasteId}`);
+  ul.innerHTML = "Fetching ICD-11...";
+  try{
+    const res = await fetch(`/mappings/icd-search-chunks/${namasteId}`);
+    const data = await res.json();
+    ul.innerHTML = "";
+    if(!data.chunks || data.chunks.length===0){
+      ul.innerHTML="<li>No ICD-11 matches found.</li>";
+      return;
+    }
+    data.chunks.forEach(c=>{
+      const li = document.createElement("li");
+      li.textContent = `${c.chunk} → ${c.matches.map(m=>`${m.code} - ${m.title}`).join(", ")}`;
+      ul.appendChild(li);
+    });
+  } catch(err){
+    ul.innerHTML="<li>Error fetching ICD-11 data.</li>";
+    console.error(err);
+  }
+}
+</script>
+
+</div>
+</body>
+</html>
