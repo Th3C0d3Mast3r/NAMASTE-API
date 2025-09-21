@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy==2.0.20
+psycopg2-binary
+pandas
+openpyxl
+python-multipart
+requests
+python-dotenv
+fhir.resources
+rapidfuzz
+chardet

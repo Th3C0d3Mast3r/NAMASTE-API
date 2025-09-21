@@ -1,0 +1,49 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: namaste
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-namastepass}
+      POSTGRES_DB: namaste
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+psycopg2://namaste:${POSTGRES_PASSWORD:-namastepass}@db:5432/namaste
+      WHO_CLIENT_ID: ${WHO_CLIENT_ID}
+      WHO_CLIENT_SECRET: ${WHO_CLIENT_SECRET}
+      WHO_TOKEN_URL: https://icdaccessmanagement.who.int/connect/token
+      WHO_API_BASE: https://id.who.int
+      ICD_RELEASE: 2025-01
+      ABHA_INTROSPECTION_URL: ${ABHA_INTROSPECTION_URL}
+      ABHA_CLIENT_ID: ${ABHA_CLIENT_ID}
+      ABHA_CLIENT_SECRET: ${ABHA_CLIENT_SECRET}
+      ALLOW_ANON_UPLOAD: ${ALLOW_ANON_UPLOAD:-false}
+      SECRET_KEY: ${SECRET_KEY:-changeme}
+    ports:
+      - "8000:8000"
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    depends_on:
+      - api
+    environment:
+      STREAMLIT_SERVER_PORT: 8501
+      API_BASE: http://api:8000
+    ports:
+      - "8501:8501"
+
+volumes:
+  db-data:
