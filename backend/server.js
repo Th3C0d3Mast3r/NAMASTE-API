@@ -22,6 +22,6 @@ app.use(express.json());
 app.use("/mappings", mappingsRouter);
 
 // Home route
-app.get("/", (req,res)=> res.send("Server running 🚀"));
+app.get("/",(req,res)=>res.render("landing"));
 
 app.listen(PORT, ()=>console.log(`Server running on port ${PORT}`));
