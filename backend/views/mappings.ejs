@@ -6,82 +6,80 @@
 <title>Mappings NAMASTE ↔ ICD-11</title>
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-zinc-900 text-gray-100 font-sans">
-<div class="w-full px-4 py-8 min-h-screen max-w-6xl mx-auto">
+<body class="bg-gray-100 text-gray-900 font-sans">
+<div class="w-full px-4 py-8 min-h-screen max-w-5xl mx-auto">
 
   <!-- Header -->
-  <h1 class="text-4xl font-extrabold text-blue-400 tracking-wide mb-6">
-    WELCOME TO <span class="text-yellow-400">NAMASTE to ICD-11 MAPPING</span>
+  <h1 class="text-3xl font-bold text-blue-700 mb-6">
+    NAMASTE <span class="text-yellow-600">↔ ICD-11 Mapping</span>
   </h1>
 
   <!-- Search NAMASTE Code -->
-  <div class="bg-zinc-800 shadow-lg rounded-2xl p-6 mb-6 border border-zinc-700">
-    <h2 class="text-xl font-semibold mb-4 text-gray-200">Search NAMASTE Code</h2>
+  <div class="bg-white rounded-lg p-5 mb-6 border border-gray-200 shadow-sm">
+    <h2 class="text-lg font-semibold mb-3">Search NAMASTE Code</h2>
     <form action="/mappings/search" method="post" class="flex flex-col md:flex-row gap-3">
-      <input class="flex-1 px-4 py-2 outline-none bg-zinc-900 border border-zinc-600 rounded-lg focus:ring-2 focus:ring-blue-500"
+      <input class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
              type="text" placeholder="Enter Namaste Code" name="namasteCode" required>
-      <input class="bg-zinc-600 hover:bg-blue-700 transition px-6 py-2 rounded-lg font-semibold cursor-pointer"
+      <input class="bg-zinc-200 text-white hover:bg-blue-700 transition px-5 py-2 rounded-md font-medium cursor-pointer"
              type="submit" value="Search">
     </form>
   </div>
 
   <!-- Upload Excel / Refresh DB -->
-  <div class="bg-zinc-800 shadow-lg rounded-2xl p-6 mb-6 border border-zinc-700">
-    <h2 class="text-xl font-semibold mb-4 text-gray-200">Upload Excel / Refresh DB</h2>
+  <div class="bg-white rounded-lg p-5 mb-6 border border-gray-200 shadow-sm">
+    <h2 class="text-lg font-semibold mb-3">Upload Excel / Refresh DB</h2>
     <form action="/mappings/upload" method="post" enctype="multipart/form-data" class="flex flex-col md:flex-row gap-3">
       <input type="file" name="file" required
-             class="flex-1 text-sm text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-green-600 file:text-white hover:file:bg-green-700 cursor-pointer">
+             class="flex-1 text-sm border border-gray-300 rounded-md px-3 py-2 cursor-pointer">
       <input type="text" name="system" placeholder="System (Ayurveda/Siddha)" required
-             class="flex-1 px-4 py-2 outline-none bg-zinc-900 border border-zinc-600 rounded-lg focus:ring-2 focus:ring-green-500">
-      <input class="bg-green-600 hover:bg-green-700 transition px-6 py-2 rounded-lg font-semibold cursor-pointer"
+             class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500">
+      <input class="bg-green-600 text-white hover:bg-green-700 transition px-5 py-2 rounded-md font-medium cursor-pointer"
              type="submit" value="Refresh DB">
     </form>
   </div>
 
   <!-- List NAMASTE results -->
-    <!-- List NAMASTE results -->
-  <div class="bg-zinc-800 shadow-lg rounded-2xl p-6 border border-zinc-700">
-    <div class="flex items-center justify-between mb-4">
-      <h2 class="text-xl font-semibold text-gray-200">Results</h2>
+  <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-semibold">Results</h2>
       <% if(data && data.length>0){ %>
-        <span class="bg-zinc-600 text-white text-sm px-3 py-1 rounded-md shadow">
-          Total Results: <%= data.length %>
+        <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-md">
+          Total: <%= data.length %>
         </span>
       <% } %>
     </div>
 
-    <ul class="space-y-4">
+    <ul class="space-y-3">
     <% if(data && data.length>0){ %>
       <% data.forEach(item=>{ %>
-        <li class="bg-zinc-900 border border-zinc-700 rounded-xl p-4 hover:shadow-md transition">
+        <li class="bg-gray-50 border border-gray-200 rounded-md p-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between">
             <div>
-              <strong class="text-yellow-400"><%= item.NAMC_CODE %></strong> - 
+              <strong class="text-blue-700"><%= item.NAMC_CODE %></strong> - 
               <span class="font-semibold"><%= item.NAMC_TERM %></span> 
-              <span class="italic text-gray-400">(<%= item.system %>)</span>
-              <p class="text-gray-300 mt-1"><%= item.Short_definition %></p>
+              <span class="italic text-gray-500">(<%= item.system %>)</span>
+              <p class="text-gray-700 mt-1"><%= item.Short_definition %></p>
             </div>
-            <button class="bg-yellow-500 hover:bg-yellow-600 transition px-4 py-2 rounded-lg mt-3 md:mt-0 font-semibold"
+            <button class="bg-yellow-500 text-white hover:bg-yellow-600 transition px-4 py-2 rounded-md mt-3 md:mt-0 font-medium"
                     onclick="fetchICD('<%= item._id %>')">
               Get ICD-11
             </button>
           </div>
-          <ul id="icd-<%= item._id %>" class="ml-5 mt-4 text-sm space-y-2"></ul>
+          <ul id="icd-<%= item._id %>" class="ml-5 mt-3 text-sm space-y-2"></ul>
         </li>
       <% }) %>
     <% } else { %>
-      <li class="text-gray-400">No results found</li>
+      <li class="text-gray-500">No results found</li>
     <% } %>
     </ul>
   </div>
-
 
 </div>
 
 <script>
 async function fetchICD(namasteId) {
   const ul=document.getElementById(`icd-${namasteId}`);
-  ul.innerHTML="<li class='text-blue-400 animate-pulse'>Fetching ICD-11...</li>";
+  ul.innerHTML="<li class='text-blue-600 animate-pulse'>Fetching ICD-11...</li>";
 
   try {
     const res=await fetch(`/mappings/icd-search-chunks/${namasteId}`);
@@ -89,25 +87,24 @@ async function fetchICD(namasteId) {
     ul.innerHTML="";
 
     if(!data.results||data.results.length===0){
-      ul.innerHTML="<li class='text-red-400'>No ICD-11 matches found.</li>";
+      ul.innerHTML="<li class='text-red-500'>No ICD-11 matches found.</li>";
       return;
     }
 
     data.results.forEach(result=>{
       const chunkLi=document.createElement("li");
-      chunkLi.className="bg-zinc-800 p-3 rounded-lg border border-zinc-700";
-      // chunkLi.innerHTML=`<strong class="text-blue-300">Chunk:</strong> ${result.chunk}`;
+      chunkLi.className="bg-white p-3 rounded border border-gray-200";
 
       const matchesUl=document.createElement("ul");
-      matchesUl.className="ml-5 mt-2 list-disc text-gray-300 space-y-1";
+      matchesUl.className="ml-5 mt-2 list-disc text-gray-700 space-y-1";
 
       result.matches.forEach(match=>{
         const matchLi=document.createElement("li");
         matchLi.innerHTML=`
-          <b class="text-yellow-300">Code:</b> ${match.code}<br>
-          <b class="text-green-300">Title:</b> ${match.title}<br>
+          <b class="text-blue-700">Code:</b> ${match.code}<br>
+          <b class="text-green-700">Title:</b> ${match.title}<br>
           <b>Synonyms:</b>
-          <ul class="ml-5 list-square text-gray-400">
+          <ul class="ml-5 list-disc text-gray-500">
             ${match.synonyms.map(s=>`<li>${s}</li>`).join("")}
           </ul>`;
         matchesUl.appendChild(matchLi);
@@ -119,7 +116,7 @@ async function fetchICD(namasteId) {
 
   } catch(err){
     console.error(err);
-    ul.innerHTML="<li class='text-red-500'>Error fetching ICD-11 data.</li>";
+    ul.innerHTML="<li class='text-red-600'>Error fetching ICD-11 data.</li>";
   }
 }
 </script>
