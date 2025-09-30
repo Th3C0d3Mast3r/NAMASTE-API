@@ -4,6 +4,9 @@ import ExcelJS from "exceljs";
 import axios from "axios";
 import https from "https";
 import NamasteCode from "../models/NamasteCode.js";
+import ICDCode from "../models/ICDCode.js";
+import { spawn } from "child_process";
+import mongoose from "mongoose";
 
 const router = express.Router();
 const upload = multer({ dest: "uploads/" }); // temp storage
@@ -56,6 +59,46 @@ router.post("/upload", upload.single("file"), async (req, res) => {
   await NamasteCode.deleteMany({});
   await NamasteCode.insertMany(inserted);
   res.send("✅ Excel imported and DB refreshed");
+
+  // iske neeche is the edit:-
+  await NamasteCode.deleteMany({});
+await NamasteCode.insertMany(inserted);
+
+// 🐍 Run Python ICDscript.py
+console.log("⏳ Running ICDscript.py...");
+const py = spawn("python", ["ICDscript.py"], { cwd: process.cwd() });
+
+py.stdout.on("data", data => {
+  console.log(`[PYTHON]: ${data}`);
+});
+
+py.stderr.on("data", data => {
+  console.error(`[PYTHON ERROR]: ${data}`);
+});
+
+py.on("close", code => {
+  if (code === 0) {
+    console.log("✅ ICDscript.py finished successfully");
+  } else {
+    console.error(`❌ ICDscript.py exited with code ${code}`);
+  }
+});
+
+res.send("✅ Excel imported, DB refreshed & ICDscript triggered");
+});
+
+
+// this is the part for loading the frontend pe ICD:-
+router.get("/icd-all", async (req,res)=>{
+  try {
+    const db = mongoose.connection.db; // get native DB instance
+    const icdData = await db.collection("icd_codes").find({}).limit(10).toArray();
+    //console.log("Fetched ICD codes:", icdData);
+    res.json(icdData);
+  } catch(err) {
+    console.error("Error fetching ICD-11 codes:", err);
+    res.status(500).json({ error: "Failed to fetch ICD-11 codes" });
+  }
 });
 
 // 4️⃣ GET /icd-search-chunks/:id -> split sentence, fetch ICD-11 matches

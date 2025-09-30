@@ -38,10 +38,22 @@
     </form>
   </div>
 
+  <!--IDHAR APNA ICD KA COLLAPSIBLE AAYEGA-->
+  <div class="bg-white rounded-lg p-5 mb-6 border border-gray-200 shadow-sm mt-6">
+    <details class="group" id="icd11-section">
+      <summary class="flex items-center justify-between cursor-pointer text-lg font-semibold text-blue-700"
+               onclick="loadICD11()">
+        <span>ICD-11 Codes (from DB)</span>
+        <span class="transition-transform group-open:rotate-180">▼</span>
+      </summary>
+      <div id="icd11-container" class="mt-4 space-y-3 text-sm text-gray-700"></div>
+    </details>
+  </div>
+
   <!-- List NAMASTE results -->
   <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
     <div class="flex items-center justify-between mb-3">
-      <h2 class="text-lg font-semibold">Results</h2>
+      <h2 class="text-lg font-semibold">NAMASTE Codes</h2>
       <% if(data && data.length>0){ %>
         <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-md">
           Total: <%= data.length %>
@@ -120,6 +132,47 @@ async function fetchICD(namasteId) {
   }
 }
 </script>
+
+<script>
+let icdLoaded = false; // prevent multiple fetches
+
+async function loadICD11() {
+  if (icdLoaded) return; // already loaded
+
+  const container = document.getElementById("icd11-container");
+  container.innerHTML = "<p class='text-blue-600 animate-pulse'>Loading ICD-11 codes...</p>";
+
+  try {
+    const res = await fetch("/mappings/icd-all");
+    const data = await res.json();
+
+    if (!data || data.length === 0) {
+      container.innerHTML = "<p class='text-red-500'>No ICD-11 codes found.</p>";
+      return;
+    }
+
+    container.innerHTML = ""; // clear loader
+
+    data.forEach(code => {
+      const div = document.createElement("div");
+      div.className = "bg-gray-50 border border-gray-200 rounded p-3";
+
+      div.innerHTML = `
+        <b>Code:</b> ${code.Code}<br>
+        <b>Title:</b> ${(code.Title)}<br>
+        <b>Code Type:</b> ${code.CodeType}
+      `;
+      container.appendChild(div);
+    });
+
+    icdLoaded = true; // prevent refetch
+  } catch (err) {
+    console.error("Error loading ICD-11:", err);
+    container.innerHTML = "<p class='text-red-600'>Error loading ICD-11 codes.</p>";
+  }
+}
+</script>
+
 
 </body>
 </html>
