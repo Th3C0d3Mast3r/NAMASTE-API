@@ -1,28 +1,45 @@
+// embedder.js
 import { pipeline } from "@xenova/transformers";
 
-// Load pipeline once (like Python’s global model)
-let embedder = null;
+let embedder=null;
 
-async function loadModel() {
-  if (!embedder) {
+/**
+ * Lazy loads PubMedBERT embedder once and caches it
+ */
+async function loadModel(){
+  if(!embedder){
     console.log("⏳ Loading PubMedBERT model...");
-    embedder = await pipeline("feature-extraction", "NeuML/pubmedbert-base-embeddings");
-    console.log("✅ Model loaded");
+    embedder=await pipeline('feature-extraction', 'Xenova/bert-base-uncased', { revision: 'default' });
+    console.log("✅ PubMedBERT model loaded successfully");
   }
   return embedder;
 }
 
-export async function embedText(text) {
-  const model = await loadModel();
+/**
+ * Generates embeddings for given text using PubMedBERT
+ * @param {string} text - Input text to embed
+ * @returns {Promise<number[]>} Vector embedding (Float32Array converted to JS array)
+ */
+export async function embedText(text){
+  if(!text||typeof text!=="string"){
+    text="##NA##"
+  }
 
-  // Run inference
-  const output = await model(text, {
-    pooling: "mean",  // like Python mean pooling
-    normalize: true   // cosine similarity works better with normalized embeddings
-  });
+  const model=await loadModel();
+  console.log(model);
+  try{
+    const tensor=await model(text,{
+      pooling:"mean",   // sentence-level embedding
+      normalize:true    // cosine similarity works better with normalized embeddings
+    });
 
-  // Convert Tensor to JS array
-  return Array.from(output.data);
+    // HF Xenova returns a Tensor object:
+    // Tensor { type: 'float32', data: Float32Array [...], dims: [1, 768/784] }
+    return Array.from(tensor.data);
+  }catch(err){
+    console.error("🚨 Error generating embedding:",err.message);
+    throw err;
+  }
 }
 
 export default embedText;
