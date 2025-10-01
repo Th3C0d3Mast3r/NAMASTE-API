@@ -50,6 +50,27 @@
     </details>
   </div>
 
+  <!-- CSV Upload Section -->
+<div class="bg-white rounded-lg p-5 mb-6 border border-gray-200 shadow-sm">
+  <h2 class="text-lg font-semibold mb-3">Upload CSV File (NAMASTE Codes)</h2>
+  <form id="csvUploadForm" enctype="multipart/form-data" class="flex flex-col md:flex-row gap-3">
+    <input type="file" id="csvFile" name="file" accept=".csv"
+           class="flex-1 text-sm border border-gray-300 rounded-md px-3 py-2 cursor-pointer" required>
+    <input type="text" id="system" name="system" placeholder="System (Ayurveda/Siddha)" required
+           class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500">
+    <button type="submit"
+            class="bg-purple-600 text-white hover:bg-purple-700 transition px-5 py-2 rounded-md font-medium">
+      Upload CSV
+    </button>
+  </form>
+</div>
+
+<!-- CSV Mapping Results -->
+<div id="csvResults" class="bg-white rounded-lg p-5 mb-6 border border-gray-200 shadow-sm">
+  <h2 class="text-lg font-semibold mb-4">CSV Mapping Results</h2>
+  <p class="text-gray-600">Upload a CSV to see mappings here.</p>
+</div>
+
   <!-- List NAMASTE results -->
   <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
     <div class="flex items-center justify-between mb-3">
@@ -173,6 +194,39 @@ async function loadICD11() {
 }
 </script>
 
+<script>
+document.getElementById("csvUploadForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const fileInput = document.getElementById("csvFile");
+  const systemInput = document.getElementById("system");
+  if (!fileInput.files.length) {
+    alert("Please select a CSV file!");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("file", fileInput.files[0]);
+  formData.append("system", systemInput.value || "Unknown");
+
+  const resultsDiv = document.getElementById("csvResults");
+  resultsDiv.innerHTML = "<p class='text-blue-600 animate-pulse'>Processing CSV and fetching ICD-11 mappings...</p>";
+
+  try {
+    const response = await fetch("/mappings/upload-csv", {
+      method: "POST",
+      body: formData
+    });
+
+    const html = await response.text();
+    resultsDiv.innerHTML = html;
+
+  } catch (err) {
+    console.error("CSV Upload Error:", err);
+    resultsDiv.innerHTML = "<p class='text-red-600'>❌ Error processing CSV file.</p>";
+  }
+});
+</script>
 
 </body>
 </html>

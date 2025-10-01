@@ -1,0 +1,21 @@
+<div class="bg-white rounded-lg p-5 mb-6 border border-gray-200 shadow-sm">
+  <h2 class="text-lg font-semibold mb-4">CSV Mapping Results</h2>
+
+  <% if (results.length === 0) { %>
+    <p class="text-gray-600">No NAMASTE codes found in Siddha.</p>
+  <% } %>
+
+  <% results.forEach(item => { %>
+    <div class="mb-6 border-b border-gray-200 pb-4">
+      <p class="font-bold text-purple-700">NAMASTE CODE: <%= item.code %></p>
+      <p class="text-sm text-gray-600">Term: <%= item.term || 'N/A' %></p>
+      <p class="text-sm text-gray-600">Definition: <%= item.definition || 'N/A' %></p>
+      <p class="mt-2 font-semibold">ICD-11 Mappings:</p>
+      <ul class="list-disc pl-6 text-gray-800">
+        <% item.mappings.forEach(m => { %>
+          <li><%= m %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% }) %>
+</div>
