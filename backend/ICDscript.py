@@ -16,7 +16,7 @@ session.mount("https://",HTTPAdapter(max_retries=retries))
 HEADERS={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
 # ---- Mongo setup (change MONGO_URI if needed) ----
-MONGO_URI=os.getenv("MONGO_URI","mongodb://127.0.0.1:27017")
+MONGO_URI=os.environ.get("MONGO_URL", "mongodb://localhost:27017/")
 client=MongoClient(MONGO_URI)
 db=client["namasteDB"]  # the same DB where apne namaste ke codes hai-just that, this will be in a new collection
 collection=db["icd_codes"]
