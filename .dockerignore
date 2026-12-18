@@ -1,0 +1,9 @@
+**/node_modules
+**/.next
+.git
+.superpowers
+backend
+data/bundle
+models
+.env
+*.log

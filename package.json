@@ -1,0 +1,14 @@
+{
+  "name": "namaste-crosswalk",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*", "scripts"],
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "vitest run",
+    "build:offline": "npm run build -w apps/offline"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
