@@ -2,8 +2,12 @@
 **/.next
 .git
 .superpowers
-backend
-data/bundle
-models
 .env
 *.log
+docs
+backend
+/models
+apps/web/out
+apps/web/public/bundle
+apps/web/public/ort
+apps/web/public/models

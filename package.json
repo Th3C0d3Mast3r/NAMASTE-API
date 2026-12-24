@@ -6,7 +6,15 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "test": "vitest run",
-    "build:offline": "npm run build -w apps/offline"
+    "test:int": "vitest run --config vitest.int.config.js",
+    "fetch-icd": "node scripts/bin/fetch-icd.js",
+    "fetch-model": "node scripts/bin/fetch-model.js",
+    "eval": "node scripts/bin/eval.js",
+    "build-index": "node scripts/bin/build-index.js",
+    "seed": "node scripts/bin/seed.js",
+    "bundle": "node scripts/bin/build-bundle.js",
+    "build:offline": "npm run build -w apps/offline",
+    "build:web": "npm run bundle && npm run build -w apps/web"
   },
   "devDependencies": {
     "vitest": "^5.1.2"

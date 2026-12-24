@@ -1,0 +1,90 @@
+query,accepted_icd11_codes,verified
+Psoriasis,EA90,false
+Rheumatoid arthritis,FA20,false
+Cough,MD12,false
+Piles,DB60,false
+Bleeding piles,DB60,false
+Cleft lip,LA40,false
+Chalazion,9A02.0,false
+Measles,1F03,false
+Amenorrhoea,GA20.0,false
+Dysentry,1A02;1A40;1A36.0;1A36;ME05.1,false
+Urolithiasis,GB70;GB71;GB70.0;GB71.0,false
+Bad Breadth,MD94;DA0E;ME0A;MD80.1,false
+Hepatomegaly,ME10.00;ME10.0,false
+Type 2 diabetes,5A11,false
+Diabetes mellitus,5A10;5A11;5A14,false
+High blood sugar,MA18.0;5A40.Y;5A14;5A11,false
+High blood pressure,BA00;MC80.00;MC80.0,false
+Heart attack,BA41;BA4Z,false
+Stroke,8B20;8B11,false
+Fever,MG26,false
+Headache,MB4D;8A84,false
+Migraine,8A80,false
+Facial palsy,8B88.0;8B88,false
+Epilepsy,8A60;8A61;8A62;8A66,false
+Hiccup,MD11.6;8A06.21,false
+Vomiting,MD90.1;MD90,false
+Loose motions,ME05.1,false
+Constipation,ME05.0,false
+Jaundice,ME10.1,false
+Vaginitis,GA02,false
+Excessive menstrual bleeding,GA20.50;GA20.5,false
+Painful menstruation,GA34.3,false
+Painful urination,MF50.7,false
+Retention of urine,MF50.3,false
+Eczema,EA80;EA88.3;EA88;EA85;EA86,false
+Leucoderma,ED63.0;ED63,false
+Hair fall,ED70,false
+Dandruff,EA81;EA81.1;ED91.2,false
+Erysipelas,1B70.0,false
+Scabies,1G04,false
+Leprosy,1B20,false
+Ringworm,1F28;1F28.2,false
+Cataract,9B10,false
+Glaucoma,9C61,false
+Conjunctivitis,9A60,false
+Stye,9A01.2;9A01.20,false
+Pterygium,9A61.1,false
+Night blindness,5B55.0;9D45;MC1B,false
+Earache,MB4B;AB70.2;AB70;AB70.0,false
+Ear infection,AA0Z;AB00;AB0Z;AA3Z;AA90,false
+Tinnitus,MC41,false
+Nose bleed,MD20,false
+Tonsillitis,CA03;CA0F.0,false
+Hoarseness of voice,MA82.10,false
+Asthma,CA23,false
+Pulmonary tuberculosis,1B10;1B10.0;1B10.1,false
+Gout,FA25,false
+Sciatica,ME84.3;ME84.20,false
+Osteoarthritis of knee,FA01,false
+Low back pain,ME84.2,false
+Fracture of clavicle,NC12.0,false
+Dislocation of shoulder,NC13.0;NC13,false
+Goitre,5A01;5A01.0,false
+Anal fistula,DB50.1,false
+Fissure in ano,DB50.0,false
+Peptic ulcer,DA61;DA60;DA63,false
+Hyperacidity,DA22;MD92;MD95;DA42;DA51,false
+Ascites,ME04,false
+Anaemia,3A9Z;3A00;MA14.1,false
+Dengue,1D20;1D2Z;1D21,false
+Malaria,1F40;1F41;1F42;1F43;1F44;1F45,false
+Chickenpox,1E90;1E90.0,false
+Alcohol intoxication,6C40.3,false
+Delirium,6D70,false
+Obesity,5B81,false
+Erectile dysfunction,HA01.1,false
+Male infertility,GB04,false
+Black stains of teeth,DA08.15,false
+Dog bite,PA75;NE61;1C82;PA7Z,false
+optimal errhine therapy,NONE,false
+derangement of dosha,NONE,false
+prodromes of diseases,NONE,false
+Injury to Ottu vital point,NONE,false
+diagnostic conditions,NONE,false
+location specific vitiated vata,NONE,false
+complications of therapeutic gargle,NONE,false
+inadequate medicated enema,NONE,false
+second stage of plant poisoning,NONE,false
+possession by a deity,NONE,false

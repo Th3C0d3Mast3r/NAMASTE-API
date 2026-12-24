@@ -1,0 +1,24 @@
+{
+  "model": {
+    "modelId": "Xenova/SapBERT-from-PubMedBERT-fulltext",
+    "pooling": "cls",
+    "dim": 768,
+    "dtype": "q8"
+  },
+  "weights": {
+    "cos": 0.9,
+    "lex": 0.1
+  },
+  "thresholds": {
+    "TM2": {
+      "high": 0.83,
+      "low": 0.6,
+      "margin": 0.05
+    },
+    "BIO": {
+      "high": 0.86,
+      "low": 0.65,
+      "margin": 0.05
+    }
+  }
+}

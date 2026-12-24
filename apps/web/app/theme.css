@@ -1,0 +1,24 @@
+/* The online app's look: indigo dye and marigold. Colours, fonts and corners all come from here. */
+:root {
+  color-scheme: light dark;
+  --font: "Anek Latin Variable", "Anek Devanagari Variable", "Anek Tamil Variable", "Segoe UI", "Nirmala UI", sans-serif;
+  --font-head: var(--font);
+  --font-native: "Anek Devanagari Variable", "Anek Tamil Variable", "Nirmala UI", sans-serif;
+  --font-code: Consolas, "DejaVu Sans Mono", monospace;
+  --head-weight: 700;
+  --bg: light-dark(#f8f9fd, #0f1329); --surface: light-dark(#ffffff, #171c3a);
+  --ink: light-dark(#161a38, #e9ebfa); --muted: light-dark(#555b80, #a6acd0);
+  --line: light-dark(#dadef0, #2a3160); --line-strong: light-dark(#aab1d3, #525c96);
+  --accent: light-dark(#2b3c9e, #a9b7ff); --on-accent: light-dark(#ffffff, #10173d); --accent-bg: light-dark(#e5e9fb, #222b5c);
+  --focus: light-dark(#c25e00, #ffc04d);
+  --good: light-dark(#0b5e4a, #8bdcc1); --good-bg: light-dark(#d5f1e8, #143c33);
+  --maybe: light-dark(#875000, #f7c766); --maybe-bg: light-dark(#ffeac2, #423110);
+  --bad: light-dark(#9c1f48, #f7a4bd); --bad-bg: light-dark(#fbdfe8, #4a1d2f);
+  --radius: 10px; --radius-lg: 16px; --gap: 1.5rem; --pad: 1.4rem; --drop-pad: 3rem 2rem;
+  --band: #1c2766; --band-ink: #f2f4ff; --marigold: #f7b62d;
+  --code-bg: #1c2766; --code-ink: #eef0ff;
+  --logo-tile: light-dark(#1c2766, #e8ebfb); --logo-ink: light-dark(#f2f4ff, #1c2766); --logo-source: light-dark(#f7b62d, #c97f00);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+h1, h2 { font-stretch: 118%; }

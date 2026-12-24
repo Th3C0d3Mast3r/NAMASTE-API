@@ -1,0 +1,6 @@
+*.xls binary
+*.xlsx binary
+*.zip binary
+*.vec binary
+data/index/*.json -diff
+Dockerfile text eol=lf

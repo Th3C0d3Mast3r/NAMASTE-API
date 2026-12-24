@@ -1,0 +1,19 @@
+/* Offline landing: headings on the left, content on the right, like entries in a register. */
+.hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 6.5rem); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 1.6rem + 3.9vw, 4.6rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.015em; }
+.hero .lead { margin: 1.4rem 0 2rem; max-width: 46ch; font-size: 1.2rem; color: var(--muted); }
+.entry { border-top: 1px solid var(--line); padding-block: clamp(3rem, 6vw, 5rem); }
+.entry .wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 1.8rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.entry h2, .entry h3 { font-weight: 400; }
+.entry h2 + p { margin-top: 1rem; color: var(--muted); }
+.outcomes > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.3rem 1.2rem; padding-block: 1.3rem; border-top: 1px solid var(--line); }
+.outcomes > div:first-child { border-top: 0; padding-top: 0; }
+.outcomes dt { grid-row: span 2; }
+.steps { display: grid; gap: 1.8rem; }
+.steps li { padding-left: 1.6rem; border-left: 2px solid var(--logo-source); }
+.tools { display: grid; gap: 1.8rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.tools a { font-family: var(--font-head); font-size: 1.35rem; }
+.tools p { margin-top: 0.3rem; color: var(--muted); }
+@media (max-width: 60rem) { .hero .wrap, .entry .wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .outcomes > div { grid-template-columns: 1fr; } }

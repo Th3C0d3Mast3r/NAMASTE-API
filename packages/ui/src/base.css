@@ -1,0 +1,89 @@
+/* Structure shared by both apps. Every colour, font and radius is a variable set in each app's theme.css. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 var(--font); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+small { font-size: 0.8125rem; }
+button, .button, input, select { font: inherit; color: inherit; }
+button, .button {
+  display: inline-block; padding: 0.45em 0.9em; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); cursor: pointer; white-space: nowrap;
+}
+button:hover:not(:disabled), .button:hover { border-color: var(--ink); }
+button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.link { padding: 0; border: 0; background: none; color: var(--accent); text-align: left; white-space: normal; text-decoration: underline; text-underline-offset: 0.2em; }
+input, select { min-width: 0; padding: 0.5em 0.7em; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+summary { cursor: pointer; width: fit-content; color: var(--accent); }
+.muted { color: var(--muted); }
+.error { color: var(--bad); }
+.code { font-family: var(--font-code); font-size: 0.92em; font-weight: 600; white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+input.visually-hidden:focus-visible + *, .drop:has(input:focus-visible) .button { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.band { display: inline-flex; gap: 0.35em; padding: 0.1em 0.6em; border-radius: 99px; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.band-confirmed { background: var(--good-bg); color: var(--good); }
+.band-could_be { background: var(--maybe-bg); color: var(--maybe); }
+.band-rejected { background: var(--bad-bg); color: var(--bad); }
+
+.row { display: flex; gap: 0.5rem; }
+.row input { flex: 1; }
+.search form label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+.search > * + * { margin-top: 1rem; }
+.examples { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.chip { border-radius: 99px; padding: 0.25em 0.85em; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+.result { display: grid; gap: 1.25rem; }
+.term { display: grid; gap: 0.35rem; }
+.term h2 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); overflow-wrap: anywhere; }
+.term .native { font-weight: 400; color: var(--muted); font-family: var(--font); }
+.eyebrow { font-size: 0.875rem; color: var(--muted); }
+.term details p { max-width: 70ch; margin-top: 0.4rem; }
+.sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--gap); align-items: start; }
+.side { display: grid; gap: 0.8rem; padding: var(--pad); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.side > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
+.side > header .band { margin-left: auto; }
+.side h3 { font-size: 1.05rem; }
+.candidate { display: grid; gap: 0.3rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.candidate-main { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; }
+.candidate .title { flex: 1 1 10rem; }
+.candidate.is-confirmed .title { font-weight: 600; }
+.why { font-size: 0.875rem; color: var(--muted); }
+.actions { display: flex; gap: 0.5rem; }
+.actions button { padding: 0.2em 0.8em; font-size: 0.875rem; }
+.explicit { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+.explicit label { display: block; margin-bottom: 0.3rem; font-size: 0.875rem; }
+.found { max-height: 20rem; overflow: auto; border-top: 1px solid var(--line); }
+.found li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.6rem; align-items: baseline; padding: 0.45rem 0.2rem; border-bottom: 1px solid var(--line); }
+.found small { display: block; }
+.found button { padding: 0.1em 0.8em; font-size: 0.875rem; }
+.related { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--gap); }
+.related h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+.related li { padding: 0.25rem 0; }
+
+.batch { display: grid; gap: 1rem; }
+.drop { display: grid; justify-items: start; gap: 0.6rem; padding: var(--drop-pad, 1.5rem); border: 2px dashed var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); }
+.drop.is-over { border-color: var(--accent); background: var(--accent-bg); }
+.progress { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+progress { flex: 1 1 12rem; accent-color: var(--accent); }
+.toolbar, .filters, .exports, .pager { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.toolbar { justify-content: space-between; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+tbody tr:last-child > td { border-bottom: 0; }
+th { font-size: 0.875rem; color: var(--muted); font-weight: 600; }
+td { min-width: 10rem; overflow-wrap: anywhere; }
+td small { display: block; }
+.detail > td { background: var(--bg); padding: 1rem; }
+
+@media (max-width: 40rem) {
+  .batch thead { display: none; }
+  .batch tr { display: grid; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+  .batch td { border: 0; padding: 0.25rem 0.8rem; }
+}
+@media (prefers-reduced-motion: no-preference) { button, .button { transition: border-color 0.15s, background-color 0.15s; } }
