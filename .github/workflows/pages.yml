@@ -1,0 +1,27 @@
+# Publishes the online app to GitHub Pages. Runs only when started by hand from the Actions tab.
+# First set Settings > Pages > Source to "GitHub Actions".
+name: Publish online app
+on: workflow_dispatch
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build:web
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: apps/web/out }
+      - id: deploy
+        uses: actions/deploy-pages@v4

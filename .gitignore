@@ -5,4 +5,14 @@ data/bundle/
 /models/
 .superpowers/
 *.log
+
+# written by "next dev"
+apps/*/AGENTS.md
+apps/*/CLAUDE.md
 .DS_Store
+
+# copied by scripts/bin/build-bundle.js
+apps/web/public/bundle/
+apps/web/public/ort/
+apps/web/public/models/
+apps/web/out/

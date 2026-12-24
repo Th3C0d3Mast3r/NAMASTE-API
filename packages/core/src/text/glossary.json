@@ -1,0 +1,53 @@
+{
+  "humours": {
+    "vali": "vata", "azhal": "pitta", "iyam": "kapha", "aiyam": "kapha", "aiyyam": "kapha",
+    "mukkutram": "three dosha", "mukkuttram": "three dosha", "vatadosa": "vata", "pittadosa": "pitta",
+    "kaphadosa": "kapha", "dosa": "dosha", "sannipata": "three dosha", "slesma": "kapha"
+  },
+  "terms": {
+    "jvara": "fever", "sannipatajvara": "fever due to three dosha", "kustha": "skin disease",
+    "atisara": "diarrhoea", "pravahika": "dysentery", "visucika": "severe vomiting and diarrhoea",
+    "chardi": "vomiting", "hikka": "hiccup", "svasa": "dyspnoea", "kasa": "cough",
+    "rajayaksma": "tuberculosis", "unmada": "psychosis", "apasmara": "epilepsy", "arocaka": "anorexia",
+    "ajirna": "indigestion", "amlapitta": "acid dyspepsia", "grahani": "malabsorption", "gulma": "abdominal lump",
+    "udavarta": "upward movement of abdominal gas", "arsas": "haemorrhoids", "arsa": "haemorrhoids",
+    "bhagandara": "anal fistula", "prameha": "polyuria", "madhumeha": "diabetes mellitus",
+    "mutrakrchra": "dysuria", "mutraghata": "urinary retention", "asmari": "urinary calculus",
+    "panduroga": "anaemia", "pandu": "anaemia", "kamala": "jaundice", "raktapitta": "bleeding disorder",
+    "vatarakta": "gout", "amavata": "rheumatoid arthritis", "sandhivata": "osteoarthritis",
+    "sopha": "oedema", "svayathu": "oedema", "udara": "abdominal enlargement", "udararoga": "abdominal enlargement",
+    "hrdroga": "heart disease", "trsna": "excessive thirst", "daha": "burning sensation",
+    "murccha": "fainting", "madatyaya": "alcohol intoxication", "vidradhi": "abscess", "vrana": "ulcer",
+    "vranasopha": "inflammatory swelling", "nadivrana": "sinus tract", "visarpa": "erysipelas",
+    "masurika": "smallpox", "visphota": "blister", "pidaka": "papule", "arbuda": "tumour", "granthi": "cyst",
+    "galaganda": "goitre", "gandamala": "cervical lymphadenitis", "slipada": "filariasis",
+    "upadamsa": "genital ulcer", "klaibya": "erectile dysfunction", "svitra": "vitiligo", "vyanga": "melasma",
+    "palitya": "premature greying of hair", "khalitya": "alopecia", "pratisyaya": "rhinitis",
+    "svarabheda": "hoarseness", "netraroga": "eye disease", "timira": "blurred vision", "linganasa": "cataract",
+    "abhisyanda": "conjunctivitis", "adhimantha": "glaucoma", "mudhagarbha": "obstructed labour",
+    "asrgdara": "menorrhagia", "yoniroga": "vaginal disease", "sula": "colic", "parinamasula": "peptic ulcer",
+    "alasaka": "gastric stasis", "pliharoga": "splenomegaly", "rohini": "diphtheria",
+    "sitapitta": "urticaria", "ardita": "facial palsy", "paksaghata": "hemiplegia", "grdhrasi": "sciatica",
+    "karnasula": "earache", "sirahsula": "headache", "lutavisa": "spider venom", "rajimat": "krait",
+    "darvikara": "cobra", "mandali": "viper", "rakta": "blood", "mamsa": "muscle", "medas": "adipose tissue",
+    "asthi": "bone", "majja": "bone marrow", "sukra": "semen", "sira": "vein", "snayu": "ligament",
+    "vikara": "disorder", "roga": "disease", "varmam": "vital point", "marma": "vital point"
+  },
+  "spelling": {
+    "dysentry": "dysentery", "abcess": "abscess", "supression": "suppression", "occuring": "occurring",
+    "pappillary": "papillary", "aggrevation": "aggravation", "diarrhea": "diarrhoea", "anemia": "anaemia",
+    "edema": "oedema", "discouloration": "discolouration"
+  },
+  "phrases": {
+    "high blood pressure": "hypertension", "low blood pressure": "hypotension", "heart attack": "myocardial infarction",
+    "high blood sugar": "hyperglycaemia", "loose motions": "diarrhoea", "loose motion": "diarrhoea",
+    "loose stools": "diarrhoea", "painful menstruation": "dysmenorrhoea", "painful urination": "dysuria",
+    "painful micturition": "dysuria", "retention of urine": "urinary retention", "menorrhagia": "heavy menstrual bleeding",
+    "hair fall": "hair loss", "falling of hair": "hair loss", "leucoderma": "vitiligo", "leukoderma": "vitiligo",
+    "bad breath": "halitosis", "bad breadth": "halitosis", "ringworm": "dermatophytosis", "ring worm": "dermatophytosis",
+    "nose bleed": "epistaxis", "nosebleed": "epistaxis", "bleeding from nose": "epistaxis",
+    "bleeding piles": "haemorrhoids", "piles": "haemorrhoids", "chicken pox": "varicella", "chickenpox": "varicella",
+    "urolithiasis": "urinary calculus", "hiccups": "hiccough", "hiccup": "hiccough", "breathlessness": "dyspnoea",
+    "difficulty in breathing": "dyspnoea", "whitlow": "paronychia"
+  }
+}

@@ -200,3 +200,13 @@ Suggested order: free GraphAcademy courses with an in-browser sandbox, so nothin
 6. Video: [freeCodeCamp Neo4j Course for Beginners](https://www.freecodecamp.org/news/learn-neo4j-database-course/), about 5 h on YouTube.
 
 Full catalog: https://graphacademy.neo4j.com/courses/
+
+## As built (2026-12-24)
+
+- **Model:** SapBERT (768 numbers per text). It beat bge-small and MiniLM on both sides; see `data/eval/REPORT.md`.
+- **TM2 data:** included in WHO's bulk file, so no API or credentials are needed. 788 published TM2 codes come from the Ayurveda sheet itself.
+- **Thresholds:** TM2 0.83 / 0.60, BIO 0.86 / 0.65, lead of 0.05 for both. BIO is stricter than the automatic suggestion after reading real matches.
+- **FHIR:** automatic confirmed matches are exported as `relatedto`, not `equivalent`. Only published or human-confirmed ones are `equivalent`.
+- **Web bundle:** 14 MB of data. The 105 MB model is fetched once, and only for free text. This is above the 20 MB target in the design.
+- **TM2 to biomedical links:** both sides are matched directly from the term; there are no TM2-to-biomedicine edges.
+- **Still open:** Unani sheet, clinician check of the BIO test set, final look of both apps, removal of `backend/`.

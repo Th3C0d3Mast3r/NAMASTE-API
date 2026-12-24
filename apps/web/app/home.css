@@ -1,0 +1,29 @@
+/* Online landing: one indigo band with a working search box, then centred sections. */
+.home { --wrap: 66rem; }
+.home h2 { font-weight: 700; }
+.band-top { background: var(--band); color: var(--band-ink); padding-block: clamp(3.2rem, 8vw, 6.5rem) clamp(6rem, 11vw, 9rem); text-align: center; }
+.band-top h1 { font-size: clamp(2.5rem, 1.2rem + 5.6vw, 5.6rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.02em; }
+.band-top h1 span { display: block; }
+.band-top .lead { margin: 1.5rem auto 2.2rem; max-width: 50ch; font-size: 1.2rem; }
+.try { display: flex; gap: 0.5rem; max-width: 40rem; margin-inline: auto; padding: 0.45rem; background: #ffffff; border-radius: 99px; color-scheme: light; }
+.try input { flex: 1; padding: 0.7rem 1.2rem; border: 0; border-radius: 99px; background: none; color: #161a38; font-size: 1.15rem; }
+.try input::placeholder { color: #61678a; }
+.try button { padding: 0.7em 1.6em; border: 0; border-radius: 99px; background: var(--marigold); color: #161a38; font-weight: 700; font-size: 1.05rem; }
+.band-top .aside { margin-top: 1.1rem; }
+.band-top a { color: inherit; }
+.demo { margin-top: clamp(-6.5rem, -8vw, -4rem); }
+.demo .crosswalk { padding: clamp(1.1rem, 3vw, 2.4rem); background: var(--surface); border: 1px solid var(--line); border-radius: 24px; }
+.demo .crosswalk .source { justify-self: center; text-align: center; }
+@media (min-width: 40.01rem) { .demo .weave { grid-template-columns: auto minmax(4rem, 1fr) minmax(14rem, 1.6fr); column-gap: 1.2rem; } .demo .threads { width: calc(100% + 1.2rem); } }
+.demo .picker { justify-content: center; }
+.part { padding-block: clamp(3.2rem, 7vw, 6rem) 0; }
+.part:last-of-type { padding-bottom: clamp(3.2rem, 7vw, 6rem); }
+.part h2 { max-width: 20ch; }
+.part h2 + p { margin-top: 0.8rem; max-width: 60ch; color: var(--muted); font-size: 1.125rem; }
+.part h2 ~ .outcomes, .part h2 ~ .steps, .part h2 ~ .table-wrap, .part h2 ~ .limits, .part h2 ~ .commands { margin-top: 2.2rem; }
+.outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; }
+.outcomes > div { display: grid; align-content: start; gap: 0.7rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--accent); margin-bottom: 0.6rem; }
+@media (max-width: 40rem) { .try { border-radius: 18px; flex-direction: column; } .try input { text-align: center; } }

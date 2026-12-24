@@ -1,0 +1,92 @@
+/* Structure of both landing pages. Each app's theme.css and home.css give it its own look. */
+.wrap { width: 100%; max-width: var(--wrap, 72rem); margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 2.5rem); }
+.home { line-height: 1.6; }
+.home h2 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem); line-height: 1.12; }
+.home .keep { display: inline; font-weight: inherit; white-space: nowrap; }
+.home section { scroll-margin-top: 5rem; }
+
+.logo { flex: none; }
+.logo-tile { fill: var(--logo-tile); }
+.logo-line { stroke: var(--logo-ink); }
+.logo-end { fill: var(--logo-ink); }
+.logo-source { fill: var(--logo-source); }
+.wordmark { display: inline-flex; align-items: center; gap: 0.6rem; color: inherit; font-family: var(--font-head); font-size: 1.2rem; font-weight: var(--head-weight); text-decoration: none; white-space: nowrap; }
+.site-head { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; align-items: center; gap: 0.9rem; min-height: 4.2rem; }
+.site-head nav { display: flex; gap: 1.6rem; margin-left: auto; margin-right: 0.6rem; }
+.site-head nav a { color: var(--muted); text-decoration: none; }
+.site-head nav a:hover { color: var(--ink); text-decoration: underline; }
+.theme-toggle { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border-color: transparent; background: none; }
+a.button { text-decoration: none; color: var(--ink); }
+a.button.primary { color: var(--on-accent); }
+.button.big, button.big { padding: 0.75em 1.4em; font-size: 1.05rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* the crosswalk */
+.crosswalk { display: grid; gap: 1.4rem; min-width: 0; }
+.picker { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.picker button { padding: 0.3em 0.9em; border-radius: 99px; background: none; }
+.picker button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.weave { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(3rem, 0.55fr) minmax(12rem, 1.35fr); align-items: center; }
+.source-native { font-family: var(--font-native); font-size: clamp(2.6rem, 2rem + 2.4vw, 4rem); line-height: 1.25; }
+.source-term { font-family: var(--font-head); font-size: 1.35rem; }
+.source-code { color: var(--muted); font-size: 0.9rem; }
+.threads { width: 100%; height: 100%; overflow: visible; animation: draw-across 0.5s ease-out both; }
+.threads-down { display: none; }
+.thread { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.thread-confirmed { stroke: var(--good); }
+.thread-could_be { stroke: var(--maybe); stroke-dasharray: 9 6; }
+.thread-rejected { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 2 6; }
+.slips { display: grid; grid-auto-rows: 1fr; gap: 0.9rem; }
+.slip { display: grid; align-content: start; gap: 0.15rem; min-height: 10rem; padding: 0.9rem 1.1rem; background: var(--surface); border: 1px solid var(--line-strong); border-left: 5px solid var(--slip); border-radius: var(--radius); }
+.slip-confirmed { --slip: var(--good); }
+.slip-could_be { --slip: var(--maybe); }
+.slip-rejected { --slip: var(--bad); }
+.slip-side { color: var(--muted); font-size: 0.875rem; }
+.slip-code { font-family: var(--font-code); font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+.slip-why { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; margin-top: auto; padding-top: 0.4rem; color: var(--muted); font-size: 0.875rem; }
+@keyframes draw-across { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px 0 -10px 0); } }
+@keyframes draw-down { from { clip-path: inset(0 -10px 100% -10px); } to { clip-path: inset(0 -10px 0 -10px); } }
+
+.outcomes { margin: 0; }
+.outcomes dd { margin: 0; }
+.outcomes .band { font-size: 1rem; }
+.outcome-example { color: var(--muted); }
+.steps h3 { font-size: 1.3rem; }
+.steps p { margin-top: 0.35rem; max-width: 60ch; }
+.versions th, .versions td { padding: 0.8rem 1.1rem; }
+.versions tbody tr:last-child > * { border-bottom: 0; }
+.versions thead th { color: var(--ink); font-family: var(--font-head); font-size: 1.2rem; font-weight: var(--head-weight); }
+.versions thead small { display: block; color: var(--accent); font-family: var(--font); font-weight: 400; }
+.versions tbody th { min-width: 9rem; font-weight: 400; vertical-align: top; }
+.versions thead .is-here, .versions .is-here { background: var(--accent-bg); }
+.commands { position: relative; background: var(--code-bg); color: var(--code-ink); border-radius: var(--radius-lg); }
+.commands pre { margin: 0; padding: 1.2rem 1.3rem; overflow-x: auto; font: 0.95rem/1.8 var(--font-code); }
+.commands .copy { position: absolute; top: 0.7rem; right: 0.7rem; padding: 0.15em 0.8em; background: var(--code-bg); border-color: currentColor; color: inherit; font-size: 0.875rem; }
+.limits { display: grid; gap: 0.7rem; max-width: 68ch; }
+.limits li { padding-left: 1.3rem; position: relative; }
+.limits li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.6rem; height: 2px; background: var(--maybe); }
+
+.site-foot { border-top: 1px solid var(--line); padding-block: 2.5rem; color: var(--muted); font-size: 0.9375rem; }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 4rem; }
+.site-foot .wrap > div { display: grid; gap: 0.8rem; max-width: 60ch; }
+.site-foot .wordmark { color: var(--ink); }
+.site-foot ul { display: grid; gap: 0.4rem; align-content: start; }
+
+@media (max-width: 60rem) { .site-head nav { display: none; } .site-head .theme-toggle { margin-left: auto; } }
+@media (max-width: 40rem) {
+  .site-head .wordmark { font-size: 1.05rem; }
+  .site-head .wrap { gap: 0.4rem; }
+  .weave { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .threads-across { display: none; }
+  .threads-down { display: block; height: 4.5rem; animation-name: draw-down; }
+  .slips { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 0.6rem; text-align: left; }
+  .slip { padding: 0.7rem 0.75rem; }
+  .versions th, .versions td { padding: 0.6rem 0.55rem; overflow-wrap: anywhere; }
+  .versions tbody :is(th, td) { min-width: 0; }
+  .versions thead th { font-size: 1.05rem; }
+  .commands { padding-bottom: 0.9rem; }
+  .commands .copy { position: static; margin-left: 1.3rem; }
+  .slip-title { overflow-wrap: anywhere; line-height: 1.35; }
+}
+@media (prefers-reduced-motion: reduce) { .threads { animation: none; } }

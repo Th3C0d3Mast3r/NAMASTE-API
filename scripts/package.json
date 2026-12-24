@@ -1,0 +1,17 @@
+{
+  "name": "@namaste/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch-icd": "node bin/fetch-icd.js",
+    "build-index": "node bin/build-index.js",
+    "fetch-model": "node bin/fetch-model.js",
+    "seed": "node bin/seed.js"
+  },
+  "dependencies": {
+    "@namaste/core": "*",
+    "fflate": "^0.8.2",
+    "neo4j-driver": "^6.3.2"
+  }
+}

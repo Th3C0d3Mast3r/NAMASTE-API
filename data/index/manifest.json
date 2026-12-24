@@ -1,0 +1,52 @@
+{
+  "icdRelease": "2026-01",
+  "model": {
+    "modelId": "Xenova/SapBERT-from-PubMedBERT-fulltext",
+    "pooling": "cls",
+    "dim": 768,
+    "dtype": "q8"
+  },
+  "sheets": [
+    {
+      "file": "ayurveda.xls",
+      "system": "ayurveda",
+      "rows": 2910,
+      "terms": 2892,
+      "duplicates": 18
+    },
+    {
+      "file": "siddha.xls",
+      "system": "siddha",
+      "rows": 1926,
+      "terms": 1926,
+      "duplicates": 0
+    }
+  ],
+  "counts": {
+    "icd": 12695,
+    "terms": 4818
+  },
+  "outcomes": {
+    "TM2": {
+      "REJECTED": 1736,
+      "COULD_BE": 1965,
+      "OFFICIAL": 788,
+      "CONFIRMED": 329
+    },
+    "BIO": {
+      "REJECTED": 2584,
+      "COULD_BE": 1819,
+      "CONFIRMED": 415
+    }
+  },
+  "files": [
+    "icd.json",
+    "terms.json",
+    "matches.json",
+    "icd.vec",
+    "terms.vec"
+  ],
+  "sourceHash": "210339b7bdd524290d1dd47161c76a27e08e7fefabea667a9caa8646065ce83c",
+  "settingsHash": "d1b622012485157575c4425a5326b0c1aed99ceb94d152cd92a98fa46fe426f3",
+  "builtAt": "2026-12-24T09:17:29.929Z"
+}
